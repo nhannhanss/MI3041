@@ -34,10 +34,22 @@ can_nang = 0.75 * (chieu_cao - 100) + np.where(la_nam, 8, 2) + rng.normal(0, 6, 
 
 # Số giờ tự học mỗi tuần: sinh viên đi làm thêm học ít hơn một chút
 gio_tu_hoc = rng.normal(16, 5, N) - np.where(co_lam_them, 3, 0)
-gio_tu_hoc = np.clip(gio_tu_hoc, 1, None)
+gio_tu_hoc = np.clip(gio_tu_hoc, 1, None).round(1)
 
-# GPA (thang 4): tăng theo giờ tự học + nhiễu
-gpa = 2.0 + 0.06 * gio_tu_hoc + rng.normal(0, 0.4, N)
+# Ba yếu tố học tập bổ sung, tính theo phần trăm hoặc giờ mỗi đêm
+chuyen_can = rng.binomial(50, 0.85, N) * 2  # % trong 50 buổi học
+hoan_thanh_bai = rng.binomial(20, 0.8, N) * 5  # % trong 20 bài tập
+gio_ngu = np.clip(rng.normal(7, 0.9, N), 4, 10).round(1)
+
+# GPA trước khi chặn biên. Các hệ số là giả định của mô phỏng.
+gpa = (
+    2.9
+    + 0.06 * (gio_tu_hoc - 15)
+    + 0.025 * (chuyen_can - 85)
+    + 0.02 * (hoan_thanh_bai - 80)
+    + 0.15 * (gio_ngu - 7)
+    + rng.normal(0, 0.4, N)
+)
 gpa = np.clip(gpa, 1.0, 4.0)
 
 df = pd.DataFrame(
@@ -48,7 +60,10 @@ df = pd.DataFrame(
         "lam_them": lam_them,
         "chieu_cao_cm": chieu_cao.round(1),
         "can_nang_kg": can_nang.round(1),
-        "gio_tu_hoc_tuan": gio_tu_hoc.round(1),
+        "gio_tu_hoc_tuan": gio_tu_hoc,
+        "chuyen_can_pct": chuyen_can,
+        "hoan_thanh_bai_pct": hoan_thanh_bai,
+        "gio_ngu_dem": gio_ngu,
         "gpa": gpa.round(2),
     }
 )
