@@ -13,7 +13,7 @@ Mỗi dòng là một mô hình OLS riêng, với GPA trên thang 4 là biến p
 | Tỷ lệ hoàn thành bài tập (%) | ŷ = 1,5361 + 0,0172 × X | 0,2887 | 8,33% | 0,541 |
 | Giờ ngủ mỗi đêm (giờ) | ŷ = 2,5707 + 0,0494 × X | 0,0786 | 0,62% | 0,564 |
 
-**Đối chiếu dữ liệu.** Cả bốn mô hình được tính lại từ cùng tệp CSV. Notebook giờ tự học đang lưu phương trình ŷ = 2,1447 + 0,0517 × X với R² = 29,40%. Khi áp dụng cùng công thức cho CSV hiện tại, kết quả là ŷ = 2,0792 + 0,0553 × X với R² = 27,73%. Báo cáo và dự báo bên dưới dùng kết quả tính lại. Ba mô hình còn lại khớp với kết quả đã lưu trong notebook. [Dữ liệu sinh viên](../dataset/sinh_vien.csv) · [Giờ tự học](OLS_gio_tu_hoc.ipynb) · [Chuyên cần](OLS_chuyen_can_pct.ipynb) · [Hoàn thành bài tập](OLS_hoan_thanh_bai_pct.ipynb) · [Giờ ngủ mỗi đêm](OLS_gio_ngu_dem.ipynb)
+**Đối chiếu dữ liệu.** Cả bốn mô hình được tính lại từ cùng tệp CSV. Notebook giờ tự học đang lưu phương trình ŷ = 2,1447 + 0,0517 × X với R² = 29,40%. Khi áp dụng cùng công thức cho CSV hiện tại, kết quả là ŷ = 2,0792 + 0,0553 × X với R² = 27,73%. Báo cáo và dự báo bên dưới dùng kết quả tính lại. Ba mô hình còn lại khớp với kết quả đã lưu trong notebook. [Dữ liệu sinh viên](../../dataset/sinh_vien.csv) · [Giờ tự học](OLS_gio_tu_hoc.ipynb) · [Chuyên cần](OLS_chuyen_can_pct.ipynb) · [Hoàn thành bài tập](OLS_hoan_thanh_bai_pct.ipynb) · [Giờ ngủ mỗi đêm](OLS_gio_ngu_dem.ipynb)
 
 ## 2. Kiểm định và phân tích
 
