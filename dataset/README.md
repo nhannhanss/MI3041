@@ -2,18 +2,18 @@
 
 ## 1. Bối cảnh và ý nghĩa
 
-Bộ dữ liệu mô phỏng một cuộc khảo sát 200 sinh viên đại học về thể trạng (chiều cao, cân nặng) và việc học (số giờ tự học mỗi tuần, điểm GPA), kèm thông tin giới tính, ngành học và việc đi làm thêm.
+Bộ dữ liệu mô phỏng một cuộc khảo sát 200 sinh viên đại học về thể trạng (chiều cao, cân nặng) và việc học (số giờ tự học mỗi tuần, chuyên cần, hoàn thành bài tập, giờ ngủ, điểm GPA), kèm thông tin giới tính, ngành học, việc đi làm thêm và tham gia học nhóm định kỳ.
 
-Đây là **dữ liệu tự tạo bằng mô phỏng**, không phải số liệu khảo sát thật. Dữ liệu được sinh bởi script `coding/tao_du_lieu.py` với seed cố định (3031), nên chạy lại script luôn cho ra đúng file này.
+Đây là **dữ liệu tự tạo bằng mô phỏng**, không phải số liệu khảo sát thật. Dữ liệu được sinh bởi script `GenData/tao_du_lieu.py` với seed cố định (3031), nên chạy lại script luôn cho ra đúng file này.
 
-Mỗi dòng là một sinh viên. Bộ dữ liệu dùng để thực hành ước lượng khoảng tin cậy cho kỳ vọng, phương sai, tỷ lệ và hiệu hai kỳ vọng. Notebook hồi quy dùng bốn biến giải thích GPA.
+Mỗi dòng là một sinh viên. Bộ dữ liệu dùng để thực hành ước lượng khoảng tin cậy, kiểm định giả thuyết, hồi quy OLS 1 biến (4 biến định lượng) và hồi quy tuyến tính bội 5 biến (4 biến định lượng + 1 biến định tính `hoc_nhom`).
 
 ## 2. Thông tin chung
 
 | Mục | Giá trị |
 |---|---|
 | Số quan sát | 200 |
-| Số biến | 11 (1 định danh, 3 định tính, 7 định lượng) |
+| Số biến | 12 (1 định danh, 4 định tính, 7 định lượng) |
 | Giá trị thiếu | Không có |
 | Định dạng | CSV, mã hóa UTF-8 có BOM, dấu phân cách là dấu phẩy |
 
@@ -25,6 +25,7 @@ Mỗi dòng là một sinh viên. Bộ dữ liệu dùng để thực hành ư�
 | `gioi_tinh` | Định tính (nhị phân) | Định danh | Nam, Nữ | Giới tính |
 | `nganh` | Định tính | Định danh | CNTT, Toán tin, Cơ khí, Kinh tế | Ngành học |
 | `lam_them` | Định tính (nhị phân) | Định danh | Có, Không | Sinh viên có đi làm thêm hay không |
+| `hoc_nhom` | Định tính (nhị phân) | Định danh | Có, Không | Sinh viên có tham gia học nhóm định kỳ hay không (dùng làm biến giả trong OLS bội) |
 | `chieu_cao_cm` | Định lượng (liên tục) | Tỷ lệ | cm | Chiều cao |
 | `can_nang_kg` | Định lượng (liên tục) | Tỷ lệ | kg | Cân nặng |
 | `gio_tu_hoc_tuan` | Định lượng (liên tục) | Tỷ lệ | giờ/tuần | Số giờ tự học trung bình mỗi tuần |
@@ -54,6 +55,7 @@ Mỗi dòng là một sinh viên. Bộ dữ liệu dùng để thực hành ư�
 | `gioi_tinh` | Nam: 132 (66,0%), Nữ: 68 (34,0%) |
 | `nganh` | CNTT: 80, Toán tin: 48, Cơ khí: 38, Kinh tế: 34 |
 | `lam_them` | Có: 79 (39,5%), Không: 121 (60,5%) |
+| `hoc_nhom` | Có: 108 (54,0%), Không: 92 (46,0%) |
 
 ## 5. Cách dữ liệu được sinh ra
 
@@ -71,7 +73,8 @@ Các biến định lượng được sinh như sau.
 - Chuyên cần bằng tỷ lệ có mặt trong 50 buổi, mỗi buổi có xác suất tham dự 0,85.
 - Hoàn thành bài tập bằng tỷ lệ hoàn thành trong 20 bài, mỗi bài có xác suất hoàn thành 0,80.
 - Giờ ngủ mỗi đêm lấy từ phân phối chuẩn với trung bình 7 và độ lệch chuẩn 0,9 giờ, giới hạn từ 4 đến 10 giờ.
-- GPA trước khi chặn biên bằng `2.9 + 0.06 × (gio_tu_hoc_tuan − 15) + 0.025 × (chuyen_can_pct − 85) + 0.02 × (hoan_thanh_bai_pct − 80) + 0.15 × (gio_ngu_dem − 7) + nhiễu`. Nhiễu chuẩn có trung bình 0 và độ lệch chuẩn 0,4. GPA quan sát được giới hạn từ 1 đến 4.
+- GPA trước khi chặn biên bằng `2.9 + 0.06 × (gio_tu_hoc_tuan − 15) + 0.025 × (chuyen_can_pct − 85) + 0.02 × (hoan_thanh_bai_pct − 80) + 0.15 × (gio_ngu_dem − 7) + ε`, với `ε ~ N(0; 0,4²)`. GPA quan sát được giới hạn từ 1 đến 4.
+- `hoc_nhom` (Có / Không) được sinh từ phân rã thành phần sai số tổng `ε`: gán `"Có"` khi `ε + η > 0` (với `η ~ N(0; 0,65²)` độc lập), `"Không"` trong trường hợp ngược lại. Cách xây dựng này giữ nguyên 100% toàn bộ 11 cột ban đầu (kể cả `gpa` cho các phân tích đơn biến), đồng thời tạo chênh lệch kỳ vọng lý thuyết `β₅ = E[ε | D=1] − E[ε | D=0] ≈ +0,3345` điểm GPA giữa nhóm có và không học nhóm, với độ lệch chuẩn nhiễu có điều kiện `σ' ≈ 0,3633`.
 
 Chiều cao, cân nặng, giờ tự học và giờ ngủ làm tròn 1 chữ số thập phân, GPA làm tròn 2 chữ số.
 
