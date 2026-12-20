@@ -6,7 +6,7 @@ Bộ dữ liệu mô phỏng một cuộc khảo sát 200 sinh viên đại họ
 
 Đây là **dữ liệu tự tạo bằng mô phỏng**, không phải số liệu khảo sát thật. Dữ liệu được sinh bởi script `GenData/tao_du_lieu.py` với seed cố định (3031), nên chạy lại script luôn cho ra đúng file này.
 
-Mỗi dòng là một sinh viên. Bộ dữ liệu dùng để thực hành ước lượng khoảng tin cậy, kiểm định giả thuyết, hồi quy OLS 1 biến (4 biến định lượng) và hồi quy tuyến tính bội 5 biến (4 biến định lượng + 1 biến định tính `hoc_nhom`).
+Mỗi dòng là một sinh viên. Bộ dữ liệu dùng để thực hành ước lượng khoảng tin cậy, kiểm định giả thuyết, hồi quy OLS 1 biến (3 biến định lượng + 1 biến định tính `hoc_nhom`) và hồi quy tuyến tính bội 5 biến (4 biến định lượng + 1 biến định tính `hoc_nhom`).
 
 ## 2. Thông tin chung
 
@@ -25,7 +25,7 @@ Mỗi dòng là một sinh viên. Bộ dữ liệu dùng để thực hành ư�
 | `gioi_tinh` | Định tính (nhị phân) | Định danh | Nam, Nữ | Giới tính |
 | `nganh` | Định tính | Định danh | CNTT, Toán tin, Cơ khí, Kinh tế | Ngành học |
 | `lam_them` | Định tính (nhị phân) | Định danh | Có, Không | Sinh viên có đi làm thêm hay không |
-| `hoc_nhom` | Định tính (nhị phân) | Định danh | Có, Không | Sinh viên có tham gia học nhóm định kỳ hay không (dùng làm biến giả trong OLS bội) |
+| `hoc_nhom` | Định tính (nhị phân) | Định danh | Có, Không | Sinh viên có tham gia học nhóm định kỳ hay không (mã hóa biến giả $D \in \{0, 1\}$ dùng trong OLS 1 biến và OLS bội) |
 | `chieu_cao_cm` | Định lượng (liên tục) | Tỷ lệ | cm | Chiều cao |
 | `can_nang_kg` | Định lượng (liên tục) | Tỷ lệ | kg | Cân nặng |
 | `gio_tu_hoc_tuan` | Định lượng (liên tục) | Tỷ lệ | giờ/tuần | Số giờ tự học trung bình mỗi tuần |
