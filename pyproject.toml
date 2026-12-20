@@ -1,15 +1,18 @@
 [project]
 name = "mi3031"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
+description = "Bài tập lớn Suy Luận Thống Kê (MI3031) – Nhóm 7, HUST"
+readme = "dataset/README.md"
 authors = [
     { name = "nhannhanss", email = "moinhudoivaikk@gmail.com" }
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "ipykernel>=6.29",
     "matplotlib>=3.8",
+    "numpy>=2.0",
     "pandas>=3.0.6",
+    "scipy>=1.14",
 ]
 
 [project.scripts]
